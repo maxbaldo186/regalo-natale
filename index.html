@@ -1,692 +1,226 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sorpresa di Natale — Teatro La Fenice</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Serif elegante) & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-    <!-- QRCode.js CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        gold: {
-                            300: '#f3e5ab',
-                            400: '#e6c86e',
-                            500: '#d4af37',
-                            600: '#b5952f',
-                            700: '#8a6f1f',
-                        },
-                        velvet: {
-                            800: '#3d0c0c',
-                            900: '#2a0808',
-                            950: '#1a0404',
-                        },
-                        venice: {
-                            800: '#162447',
-                            900: '#0f172a',
-                            950: '#080c16',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Sfondo dinamico per le viste */
-        body {
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            margin: 0;
-        }
-
-        .bg-velvet {
-            background: radial-gradient(circle at 50% 20%, #4a0e0e 0%, #2a0808 55%, #160303 100%);
-        }
-
-        .bg-venice {
-            background: radial-gradient(circle at 50% 20%, #1c2e4a 0%, #0f172a 55%, #070b14 100%);
-        }
-
-        .bg-admin {
-            background: radial-gradient(circle at 50% 0%, #2c1010 0%, #140808 60%, #0b0404 100%);
-        }
-
-        /* Effetto oro brillante sul testo */
-        .text-gold-gradient {
-            background: linear-gradient(to right, #f3e5ab, #d4af37, #e6c86e, #f3e5ab);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            background-size: 200% auto;
-            animation: shine 5s linear infinite;
-        }
-
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-
-        /* Animazione pulsante Play */
-        @keyframes pulse-gold {
-            0%, 100% {
-                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65), 0 10px 25px rgba(0, 0, 0, 0.5);
-                transform: scale(1);
-            }
-            50% {
-                box-shadow: 0 0 0 18px rgba(212, 175, 55, 0), 0 15px 35px rgba(212, 175, 55, 0.35);
-                transform: scale(1.03);
-            }
-        }
-
-        .btn-pulse-gold {
-            animation: pulse-gold 2.4s infinite;
-        }
-
-        /* Cornice biglietto d'opera vintage */
-        .ticket-frame {
-            position: relative;
-            border: 2px solid #d4af37;
-            box-shadow: inset 0 0 0 6px rgba(15, 23, 42, 0.8), inset 0 0 0 7px rgba(212, 175, 55, 0.45), 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-        }
-
-        /* Fiocchi di neve e stelle dorate fluttuanti */
-        .particle-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .star {
-            position: absolute;
-            top: -10px;
-            background: #f3e5ab;
-            border-radius: 50%;
-            opacity: 0;
-            animation: snowfall linear infinite;
-        }
-
-        @keyframes snowfall {
-            0% {
-                transform: translateY(-10vh) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% { opacity: 0.7; }
-            90% { opacity: 0.4; }
-            100% {
-                transform: translateY(110vh) translateX(25px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Note musicali e coriandoli al click */
-        .floating-note {
-            position: fixed;
-            pointer-events: none;
-            z-index: 50;
-            font-size: 1.75rem;
-            color: #d4af37;
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.8);
-            animation: floatUp 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(0.6) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-75vh) scale(1.4) rotate(35deg);
-                opacity: 0;
-            }
-        }
-
-        .fade-in-up {
-            animation: fadeInUp 0.9s ease-out forwards;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorpresa di Natale — La Fenice</title>
+  <style>
+    :root {
+      --bg: #120709;
+      --card: #1f0d12;
+      --gold: #d9b45a;
+      --gold-soft: #f2dc9b;
+      --text: #f7f1e3;
+      --muted: #cbbba0;
+      --accent: #8f1d2c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #2c0e15, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(31, 13, 18, 0.94);
+      border: 1px solid rgba(217, 180, 90, 0.45);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: var(--gold-soft);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 600;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #b48a2c);
+      color: #190b0e;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 6px;
+    }
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid rgba(217, 180, 90, 0.55);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .box {
+      background: rgba(18, 7, 9, 0.65);
+      border: 1px solid rgba(217, 180, 90, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 180, 90, 0.4);
+      background: #120709;
+      color: var(--text);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .phoenix-frame {
+      width: min(340px, 100%);
+      aspect-ratio: 4 / 3;
+      margin: 18px auto 22px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(217, 180, 90, 0.65);
+      box-shadow: 0 0 35px rgba(217, 180, 90, 0.22);
+      background: #16090c;
+      position: relative;
+    }
+    .phoenix-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .qr-img {
+      width: 180px;
+      height: 180px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 12px;
+      margin: 10px auto;
+      display: block;
+    }
+    .small {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
-<body class="min-h-screen text-amber-50 selection:bg-gold-500 selection:text-velvet-950">
+<body>
+  <main class="card" id="app"></main>
 
-    <!-- Sfondo di stelle/neve dorata -->
-    <div id="particle-container" class="particle-bg" aria-hidden="true"></div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const who = (params.get("per") || "").toLowerCase();
+    const defaultYT = "https://www.youtube.com/watch?v=OminaIJmQ8E";
+    const ytUrl = params.get("yt") || defaultYT;
+    const baseUrl = window.location.origin + window.location.pathname;
+    const app = document.getElementById("app");
 
-    <!-- Toast Notification (al posto di alert) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-gold-500 text-velvet-950 font-medium text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-        <span id="toast-icon">✨</span>
-        <span id="toast-msg">Operazione completata</span>
-    </div>
+    function qrSrc(url) {
+      return "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(url);
+    }
 
-    <!-- ======================================================== -->
-    <!-- 1. VISTA ADMIN / DEFAULT (NESSUN PARAMETRO URL)          -->
-    <!-- ======================================================== -->
-    <main id="view-admin" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 md:py-16">
-        <div class="w-full max-w-4xl">
-            <!-- Header -->
-            <header class="text-center mb-10 fade-in-up">
-                <p class="text-gold-400 tracking-[0.25em] uppercase text-xs font-semibold mb-3">🎄 Sorpresa di Natale • Venezia</p>
-                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-gold-gradient mb-3">
-                    Il Barbiere di Siviglia
-                </h1>
-                <p class="text-amber-100/80 text-sm sm:text-base max-w-xl mx-auto">
-                    Pannello di anteprima e generazione QR code per il regalo dei tuoi genitori al <strong>Teatro La Fenice</strong>.
-                </p>
-            </header>
+    function phoenixFallbackSvg() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#ffbe42"/>
+              <stop offset="45%" stop-color="#c93b1b"/>
+              <stop offset="100%" stop-color="#1a090c"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g)"/>
+          <path d="M200 58 C230 92, 275 102, 330 92 C292 135, 278 168, 250 192 C275 215, 270 245, 232 256 C214 235, 206 218, 200 206 C194 218, 186 235, 168 256 C130 245, 125 215, 150 192 C122 168, 108 135, 70 92 C125 102, 170 92, 200 58 Z"
+                fill="#ffe599" fill-opacity="0.92"/>
+          <circle cx="200" cy="126" r="16" fill="#5a1216"/>
+          <polygon points="200,132 214,143 196,147" fill="#ff7b1c"/>
+          <text x="200" y="284" text-anchor="middle" fill="#f7e7bc" font-family="Georgia, serif" font-size="16">La Fenice</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
 
-            <!-- Pannello di Configurazione Audio / YouTube per il Papà -->
-            <section class="mb-8 rounded-3xl bg-velvet-900/70 backdrop-blur-md border border-gold-500/30 p-6 sm:p-7 shadow-2xl fade-in-up">
-                <h2 class="font-serif text-xl font-semibold text-gold-300 mb-4 flex items-center gap-2">
-                    <span>🎼</span> Configura la musica per il Papà
-                </h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                        <label for="admin-mode" class="block text-xs uppercase tracking-wider text-gold-400/90 font-medium mb-2">
-                            Opzione in evidenza
-                        </label>
-                        <select id="admin-mode" onchange="updateAdminConfig()" class="w-full rounded-xl bg-black/40 border border-gold-500/40 text-amber-50 text-sm px-4 py-3 focus:outline-none focus:border-gold-400">
-                            <option value="mp3">🎵 File audio locale (barbiere.mp3)</option>
-                            <option value="yt">▶️ Pulsante YouTube in evidenza</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="admin-yt-url" class="block text-xs uppercase tracking-wider text-gold-400/90 font-medium mb-2">
-                            Link video YouTube (opzionale)
-                        </label>
-                        <input id="admin-yt-url" type="url" oninput="updateAdminConfig()" placeholder="https://www.youtube.com/watch?v=..." class="w-full rounded-xl bg-black/40 border border-gold-500/40 text-amber-50 text-sm px-4 py-3 placeholder:text-amber-100/35 focus:outline-none focus:border-gold-400">
-                    </div>
-                </div>
-                <div class="mt-4 p-4 rounded-2xl bg-black/35 border border-gold-500/20 text-xs text-amber-100/80 leading-relaxed">
-                    <strong class="text-gold-300">💡 Come usare un tuo file MP3 su GitHub:</strong>
-                    rinomina la tua traccia audio esattamente come <code class="bg-black/50 px-1.5 py-0.5 rounded text-gold-300">barbiere.mp3</code> e caricala nel repository di GitHub <strong>nella stessa identica cartella</strong> di <code class="bg-black/50 px-1.5 py-0.5 rounded text-gold-300">index.html</code> (clicca <em>Add file → Upload files → Commit changes</em>). I QR code qui sotto si aggiornano automaticamente quando modifichi link o modalità!
-                </div>
-            </section>
-
-            <!-- Griglia QR Code -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 fade-in-up">
-                
-                <!-- Card QR PAPÀ -->
-                <section class="rounded-3xl bg-velvet-900/80 backdrop-blur-md border border-gold-500/30 p-6 sm:p-8 flex flex-col items-center text-center shadow-2xl">
-                    <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-medium tracking-wider uppercase mb-4">
-                        Biglietto 1 • Audio & Indizio
-                    </span>
-                    <h2 class="font-serif text-2xl font-semibold text-gold-300 mb-2">Per il Papà</h2>
-                    <p class="text-amber-100/70 text-xs mb-6">Punta a <code class="bg-black/40 px-2 py-0.5 rounded text-gold-300">?per=papa</code></p>
-
-                    <!-- Contenitore QR Code -->
-                    <div class="bg-white p-4 rounded-2xl shadow-inner mb-6">
-                        <div id="qrcode-papa" class="flex items-center justify-center"></div>
-                    </div>
-
-                    <div class="flex flex-col w-full gap-2.5">
-                        <a id="preview-link-papa" href="?per=papa" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-velvet-950 font-semibold text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg">
-                            👁️ Anteprima Vista Papà
-                        </a>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button onclick="downloadQR('papa')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-500/30 text-gold-300 text-xs font-medium transition">
-                                ⬇️ Scarica QR
-                            </button>
-                            <button onclick="copyLink('papa')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-500/30 text-gold-300 text-xs font-medium transition">
-                                🔗 Copia Link
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Card QR MAMMA -->
-                <section class="rounded-3xl bg-venice-900/80 backdrop-blur-md border border-gold-500/30 p-6 sm:p-8 flex flex-col items-center text-center shadow-2xl">
-                    <span class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs font-medium tracking-wider uppercase mb-4">
-                        Biglietto 2 • Rivelazione
-                    </span>
-                    <h2 class="font-serif text-2xl font-semibold text-gold-300 mb-2">Per la Mamma</h2>
-                    <p class="text-amber-100/70 text-xs mb-6">Punta a <code class="bg-black/40 px-2 py-0.5 rounded text-gold-300">?per=mamma</code></p>
-
-                    <!-- Contenitore QR Code -->
-                    <div class="bg-white p-4 rounded-2xl shadow-inner mb-6">
-                        <div id="qrcode-mamma" class="flex items-center justify-center"></div>
-                    </div>
-
-                    <div class="flex flex-col w-full gap-2.5">
-                        <a href="?per=mamma" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-venice-950 font-semibold text-sm hover:brightness-110 transition flex items-center justify-center gap-2 shadow-lg">
-                            👁️ Anteprima Vista Mamma
-                        </a>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button onclick="downloadQR('mamma')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-500/30 text-gold-300 text-xs font-medium transition">
-                                ⬇️ Scarica QR
-                            </button>
-                            <button onclick="copyLink('mamma')" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-gold-500/30 text-gold-300 text-xs font-medium transition">
-                                🔗 Copia Link
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-
-            <footer class="text-center mt-10 text-amber-100/50 text-xs">
-                Pubblica questa pagina online (es. GitHub Pages, Netlify o Vercel) prima di stampare i QR code in modo che puntino all'URL pubblico definitivo.
-            </footer>
+    if (who === "papa") {
+      app.innerHTML = `
+        <div class="small">INDIZIO PER PAPÀ · BUON NATALE</div>
+        <h1>Il barbiere di Siviglia</h1>
+        <p>Premi qui sotto per ascoltare l'indizio musicale o aprire direttamente il video su YouTube.</p>
+        <a class="btn" href="${ytUrl}" target="_blank" rel="noopener noreferrer">Apri su YouTube</a>
+        <div class="box" style="margin-top: 20px;">
+          <div class="small">Oppure traccia locale (<code>barbiere.mp3</code> nella stessa cartella)</div>
+          <audio controls preload="metadata" src="barbiere.mp3"></audio>
         </div>
-    </main>
-
-    <!-- ======================================================== -->
-    <!-- 2. VISTA PAPÀ (?per=papa)                                -->
-    <!-- ======================================================== -->
-    <main id="view-papa" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-between px-5 py-8 sm:py-12">
-        <!-- Barra superiore discreta -->
-        <div class="w-full max-w-md flex justify-between items-center text-xs text-gold-300/70">
-            <span class="tracking-widest uppercase">Atto I</span>
-            <a href="?" class="hover:text-gold-300 transition underline underline-offset-4">Anteprima</a>
+      `;
+    } else if (who === "mamma") {
+      const customImg = params.get("img");
+      const candidates = customImg ? [customImg, "fenice.jpg", "fenice.png"] : ["fenice.jpg", "fenice.png"];
+      app.innerHTML = `
+        <div class="small">INDIZIO PER MAMMA · BUON NATALE</div>
+        <h1>Segui la Fenice</h1>
+        <p>Metti insieme il tuo indizio con quello del papà per scoprire dove vi porta questo Natale.</p>
+        <div class="phoenix-frame">
+          <img id="phoenixImg" alt="Illustrazione di una fenice" src="${candidates[0]}" />
         </div>
-
-        <!-- Contenuto centrale -->
-        <div class="w-full max-w-md text-center my-auto py-8 fade-in-up">
-            <!-- Icona decorativa maschera / nota -->
-            <div class="mx-auto w-16 h-16 rounded-full border border-gold-500/50 bg-velvet-800/70 flex items-center justify-center text-3xl mb-6 shadow-lg">
-                🎼
-            </div>
-
-            <p class="text-gold-400 text-xs tracking-[0.25em] uppercase font-medium mb-3">
-                Natale 2026
-            </p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-gold-gradient leading-tight mb-5">
-                Buon Natale Papà!
-            </h1>
-            <p class="text-amber-100/90 text-base sm:text-lg leading-relaxed mb-10 font-light">
-                Metti il volume al massimo e scopri la sorpresa...
-            </p>
-
-            <!-- Elemento Audio HTML5 nascosto per il file locale barbiere.mp3 -->
-            <audio id="barbiere-audio" src="barbiere.mp3" preload="metadata"></audio>
-
-            <!-- Sezione Player MP3 Locale -->
-            <div id="mp3-section" class="flex flex-col items-center gap-4">
-                <button id="btn-play-papa" onclick="togglePapaAudio()" class="btn-pulse-gold w-full sm:w-auto px-8 py-5 rounded-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500 text-velvet-950 font-serif font-bold text-lg sm:text-xl tracking-wide shadow-2xl border border-gold-300 flex items-center justify-center gap-3 cursor-pointer active:scale-95 transition">
-                    <span id="play-icon">▶</span>
-                    <span id="play-text">Apri la tua sorpresa / Ascolta</span>
-                </button>
-
-                <!-- Mini Player con barra di avanzamento (visibile dopo il click) -->
-                <div id="audio-player-ui" class="hidden w-full max-w-sm mt-2 p-4 rounded-2xl bg-velvet-800/80 border border-gold-500/35 backdrop-blur-sm shadow-xl">
-                    <div class="flex items-center gap-3 mb-2">
-                        <button id="mini-toggle" onclick="togglePapaAudio()" class="w-9 h-9 rounded-full bg-gold-500 text-velvet-950 flex items-center justify-center font-bold text-sm hover:brightness-110 transition flex-shrink-0">
-                            ⏸
-                        </button>
-                        <div class="flex-1 text-left">
-                            <p class="text-xs font-medium text-gold-300 truncate">Il Barbiere di Siviglia</p>
-                            <p id="audio-time" class="text-[11px] text-amber-100/60">0:00 / 0:00</p>
-                        </div>
-                    </div>
-                    <input id="audio-progress" type="range" min="0" max="100" value="0" oninput="seekAudio(this.value)" class="w-full accent-amber-400 cursor-pointer h-1.5 bg-black/40 rounded-lg">
-                </div>
-
-                <p id="audio-status" class="text-xs text-gold-300/80 min-h-[1rem]"></p>
-            </div>
-
-            <!-- Pulsante YouTube prominente -->
-            <div id="yt-section" class="mt-6 flex flex-col items-center gap-3">
-                <a id="btn-youtube-papa" href="#" target="_blank" rel="noopener noreferrer" onclick="launchMusicalConfetti()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-gradient-to-r from-[#8f101f] via-[#b81729] to-[#7a0e1a] text-gold-300 font-serif font-semibold text-base sm:text-lg tracking-wide shadow-2xl border border-gold-400/70 flex items-center justify-center gap-3 hover:brightness-110 active:scale-95 transition">
-                    <span>▶</span>
-                    <span>Guarda e ascolta su YouTube</span>
-                </a>
-            </div>
-
-            <!-- Messaggio misterioso rivelato al click -->
-            <div id="papa-reveal" class="hidden mt-10 p-6 rounded-2xl bg-velvet-800/70 border border-gold-500/40 backdrop-blur-sm shadow-2xl fade-in-up">
-                <p class="font-serif italic text-xl sm:text-2xl text-gold-300 leading-snug mb-3">
-                    "Riconosci quest'aria?"
-                </p>
-                <p class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
-                    Chiedi alla mamma dove stiamo andando!
-                </p>
-            </div>
+        <a class="btn" href="https://www.teatrolafenice.it/" target="_blank" rel="noopener noreferrer">Vai al Teatro La Fenice</a>
+      `;
+      const imgEl = document.getElementById("phoenixImg");
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = phoenixFallbackSvg();
+        }
+      };
+    } else {
+      const papaLink = `${baseUrl}?per=papa&yt=${encodeURIComponent(ytUrl)}`;
+      const mammaLink = `${baseUrl}?per=mamma`;
+      app.innerHTML = `
+        <h1>Pannello QR Code — La Fenice</h1>
+        <p>Personalizza il link YouTube per il papà e stampa i due QR code da mettere sotto l'albero.</p>
+        <input id="ytInput" type="url" value="${ytUrl}" placeholder="Incolla qui il link di YouTube" />
+        <button class="btn" id="updateBtn" type="button">Aggiorna QR del papà</button>
+        <div class="grid">
+          <div class="box">
+            <strong>Papà</strong>
+            <img class="qr-img" src="${qrSrc(papaLink)}" alt="QR Papà" />
+            <div class="small"><a href="${papaLink}" style="color: var(--gold-soft);">Apri anteprima papà</a></div>
+          </div>
+          <div class="box">
+            <strong>Mamma</strong>
+            <img class="qr-img" src="${qrSrc(mammaLink)}" alt="QR Mamma" />
+            <div class="small"><a href="${mammaLink}" style="color: var(--gold-soft);">Apri anteprima mamma</a></div>
+          </div>
         </div>
-
-        <footer class="w-full max-w-md text-center pt-4 border-t border-gold-500/15 text-xs text-gold-300/60">
-            Teatro La Fenice • Venezia
-        </footer>
-    </main>
-
-    <!-- ======================================================== -->
-    <!-- 3. VISTA MAMMA (?per=mamma)                              -->
-    <!-- ======================================================== -->
-    <main id="view-mamma" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12">
-        <!-- Barra superiore discreta -->
-        <div class="w-full max-w-lg flex justify-between items-center text-xs text-gold-300/70 mb-4">
-            <span class="tracking-widest uppercase">Atto II</span>
-            <a href="?" class="hover:text-gold-300 transition underline underline-offset-4">Anteprima</a>
-        </div>
-
-        <!-- Biglietto d'Opera Vintage -->
-        <article class="ticket-frame w-full max-w-lg rounded-3xl bg-venice-900/90 backdrop-blur-md p-7 sm:p-10 text-center my-auto fade-in-up">
-            <p class="text-gold-400 tracking-[0.3em] uppercase text-xs font-semibold mb-3">
-                🎄 Buon Natale 2026
-            </p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-gold-gradient mb-4">
-                Buon Natale Mamma!
-            </h1>
-            <p class="text-amber-100/85 text-sm sm:text-base leading-relaxed mb-8 font-light">
-                L'indizio del papà porta a una sola destinazione...<br>
-                <span class="italic text-gold-300">Un posto magico a Venezia.</span>
-            </p>
-
-            <!-- Card Teatro La Fenice -->
-            <div class="rounded-2xl bg-gradient-to-b from-venice-800/90 to-venice-950/90 border border-gold-500/40 p-6 mb-8 shadow-xl">
-                <div class="text-3xl mb-2">🎭</div>
-                <p class="text-xs uppercase tracking-[0.2em] text-gold-400 mb-1">Destinazione</p>
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-amber-50 mb-4">
-                    Teatro La Fenice<br><span class="text-lg font-normal text-gold-300">di Venezia</span>
-                </h2>
-                <a href="https://www.teatrolafenice.it/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500 text-venice-950 font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 transition active:scale-95">
-                    Visita il sito ufficiale ↗
-                </a>
-            </div>
-
-            <!-- Rivelazione Finale -->
-            <div class="pt-5 border-t border-gold-500/30">
-                <p class="text-xs uppercase tracking-[0.2em] text-gold-400/90 mb-2">Il vostro regalo di Natale</p>
-                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 leading-snug">
-                    Due biglietti per<br>
-                    <span class="italic text-amber-50">Il barbiere di Siviglia</span>
-                </p>
-                <p class="mt-3 text-xs text-amber-100/60">✨ Di Gioachino Rossini ✨</p>
-            </div>
-        </article>
-
-        <footer class="mt-6 text-center text-xs text-gold-300/60">
-            Buona serata all'opera! 🥂
-        </footer>
-    </main>
-
-    <!-- ======================================================== -->
-    <!-- JAVASCRIPT: ROUTING, QR CODE, ANIMAZIONI E WEB AUDIO API -->
-    <!-- ======================================================== -->
-    <!-- JAVASCRIPT: ROUTING, QR CODE, AUDIO MP3 E YOUTUBE        -->
-    <!-- ======================================================== -->
-    <script>
-        // URL YouTube predefinito (modificabile qui o tramite parametro ?yt=...)
-        const DEFAULT_YOUTUBE_URL = "https://www.youtube.com/results?search_query=Il+Barbiere+di+Siviglia+Largo+al+factotum+ouverture";
-
-        // 1. Routing basato su query string (?per=papa, ?per=mamma, ?yt=..., ?mode=yt|mp3)
-        const params = new URLSearchParams(window.location.search);
-        const target = params.get('per');
-        const customYt = params.get('yt');
-        const modeParam = params.get('mode');
-
-        const viewAdmin = document.getElementById('view-admin');
-        const viewPapa = document.getElementById('view-papa');
-        const viewMamma = document.getElementById('view-mamma');
-
-        function initView() {
-            if (target === 'papa') {
-                document.body.classList.add('bg-velvet');
-                viewPapa.classList.remove('hidden');
-                createParticles(24, '#f3e5ab');
-                setupPapaView();
-            } else if (target === 'mamma') {
-                document.body.classList.add('bg-venice');
-                viewMamma.classList.remove('hidden');
-                createParticles(28, '#e6c86e');
-            } else {
-                document.body.classList.add('bg-admin');
-                viewAdmin.classList.remove('hidden');
-                createParticles(20, '#d4af37');
-                generateQRCodes();
-            }
-        }
-
-        // 2. Generazione QR Code dinamici sull'URL corrente
-        let qrPapaInstance = null;
-        let qrMammaInstance = null;
-
-        function getBaseUrl() {
-            return window.location.origin + window.location.pathname;
-        }
-
-        function getPapaUrl() {
-            const base = getBaseUrl();
-            const ytInput = document.getElementById('admin-yt-url');
-            const modeSelect = document.getElementById('admin-mode');
-            let url = `${base}?per=papa`;
-
-            if (modeSelect && modeSelect.value === 'yt') {
-                url += `&mode=yt`;
-            }
-            if (ytInput && ytInput.value.trim()) {
-                url += `&yt=${encodeURIComponent(ytInput.value.trim())}`;
-            }
-            return url;
-        }
-
-        function generateQRCodes() {
-            const urlPapa = getPapaUrl();
-            const urlMamma = `${getBaseUrl()}?per=mamma`;
-
-            const opts = {
-                width: 180,
-                height: 180,
-                colorDark: "#1a0404",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            };
-
-            const papaEl = document.getElementById("qrcode-papa");
-            const mammaEl = document.getElementById("qrcode-mamma");
-            papaEl.innerHTML = '';
-            mammaEl.innerHTML = '';
-
-            qrPapaInstance = new QRCode(papaEl, { text: urlPapa, ...opts });
-            qrMammaInstance = new QRCode(mammaEl, { text: urlMamma, ...opts });
-
-            const previewPapa = document.getElementById('preview-link-papa');
-            if (previewPapa) {
-                previewPapa.href = urlPapa;
-            }
-        }
-
-        function updateAdminConfig() {
-            generateQRCodes();
-        }
-
-        // Download QR Code come PNG
-        function downloadQR(who) {
-            const container = document.getElementById(`qrcode-${who}`);
-            const canvas = container.querySelector('canvas');
-            if (!canvas) {
-                showToast("QR code non ancora pronto", "⚠️");
-                return;
-            }
-            const link = document.createElement('a');
-            link.download = `QR-Natale-La-Fenice-${who}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            showToast(`QR code per ${who === 'papa' ? 'Papà' : 'Mamma'} scaricato!`, "⬇️");
-        }
-
-        // Copia Link (con fallback execCommand per compatibilità iframe)
-        function copyLink(who) {
-            const url = who === 'papa' ? getPapaUrl() : `${getBaseUrl()}?per=mamma`;
-            const textarea = document.createElement('textarea');
-            textarea.value = url;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Link per ${who === 'papa' ? 'Papà' : 'Mamma'} copiato!`, "🔗");
-            } catch (e) {
-                showToast("Impossibile copiare il link", "⚠️");
-            }
-            document.body.removeChild(textarea);
-        }
-
-        // Toast di notifica
-        let toastTimer;
-        function showToast(msg, icon = "✨") {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            document.getElementById('toast-icon').textContent = icon;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            toast.classList.add('opacity-100');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 2600);
-        }
-
-        // 3. Particelle / stelle dorate sullo sfondo
-        function createParticles(count, color) {
-            const container = document.getElementById('particle-container');
-            for (let i = 0; i < count; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                const size = Math.random() * 4 + 2;
-                star.style.width = `${size}px`;
-                star.style.height = `${size}px`;
-                star.style.left = `${Math.random() * 100}%`;
-                star.style.background = color;
-                star.style.animationDuration = `${Math.random() * 8 + 7}s`;
-                star.style.animationDelay = `${Math.random() * 5}s`;
-                container.appendChild(star);
-            }
-        }
-
-        // 4. Gestione Audio HTML5 (barbiere.mp3) e YouTube per la vista Papà
-        const audioEl = document.getElementById('barbiere-audio');
-        let confettiLaunched = false;
-
-        function setupPapaView() {
-            const ytBtn = document.getElementById('btn-youtube-papa');
-            const mp3Section = document.getElementById('mp3-section');
-            const ytSection = document.getElementById('yt-section');
-
-            // Imposta il link YouTube (da parametro ?yt= o default)
-            ytBtn.href = customYt ? customYt : DEFAULT_YOUTUBE_URL;
-
-            // Se mode=yt, mette YouTube in primo piano e rende il player MP3 secondario
-            if (modeParam === 'yt') {
-                ytBtn.classList.add('btn-pulse-gold');
-                document.getElementById('btn-play-papa').classList.remove('btn-pulse-gold');
-                mp3Section.parentNode.insertBefore(ytSection, mp3Section);
-                ytSection.classList.remove('mt-6');
-                ytSection.classList.add('mb-6');
-                document.getElementById('papa-reveal').classList.remove('hidden');
-            }
-
-            // Eventi progress bar del player MP3
-            audioEl.addEventListener('timeupdate', () => {
-                if (!audioEl.duration) return;
-                const pct = (audioEl.currentTime / audioEl.duration) * 100;
-                document.getElementById('audio-progress').value = pct;
-                document.getElementById('audio-time').textContent =
-                    `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
-            });
-
-            audioEl.addEventListener('ended', () => {
-                updatePlayUI(false);
-                document.getElementById('audio-status').textContent = '♪ Brano terminato — premi Play per riascoltare ♪';
-            });
-        }
-
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60).toString().padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
-        function updatePlayUI(playing) {
-            const playIcon = document.getElementById('play-icon');
-            const playText = document.getElementById('play-text');
-            const miniToggle = document.getElementById('mini-toggle');
-            if (playing) {
-                playIcon.textContent = '⏸';
-                playText.textContent = 'Metti in pausa';
-                miniToggle.textContent = '⏸';
-            } else {
-                playIcon.textContent = '▶';
-                playText.textContent = 'Riprendi ascolto';
-                miniToggle.textContent = '▶';
-            }
-        }
-
-        function seekAudio(value) {
-            if (!audioEl.duration) return;
-            audioEl.currentTime = (value / 100) * audioEl.duration;
-        }
-
-        function togglePapaAudio() {
-            const reveal = document.getElementById('papa-reveal');
-            const playerUI = document.getElementById('audio-player-ui');
-            const status = document.getElementById('audio-status');
-
-            reveal.classList.remove('hidden');
-
-            if (audioEl.paused) {
-                audioEl.play().then(() => {
-                    playerUI.classList.remove('hidden');
-                    updatePlayUI(true);
-                    status.textContent = 'Alza il volume e buon ascolto!';
-                    if (!confettiLaunched) {
-                        launchMusicalConfetti();
-                        confettiLaunched = true;
-                    }
-                }).catch(() => {
-                    status.textContent = 'File barbiere.mp3 non trovato: usa il pulsante YouTube qui sotto!';
-                    showToast('Apri la traccia su YouTube', '🎵');
-                    launchMusicalConfetti();
-                });
-            } else {
-                audioEl.pause();
-                updatePlayUI(false);
-                status.textContent = 'Audio in pausa';
-            }
-        }
-
-        // Lancio note musicali e coriandoli dorati
-        function launchMusicalConfetti() {
-            const symbols = ['♪', '♫', '♬', '✨', '🎵', '⭐'];
-            for (let i = 0; i < 24; i++) {
-                setTimeout(() => {
-                    const el = document.createElement('div');
-                    el.className = 'floating-note';
-                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                    el.style.left = `${10 + Math.random() * 80}%`;
-                    el.style.bottom = `${10 + Math.random() * 20}%`;
-                    el.style.fontSize = `${1.2 + Math.random() * 1.4}rem`;
-                    document.body.appendChild(el);
-                    setTimeout(() => el.remove(), 3300);
-                }, i * 110);
-            }
-        }
-
-        // Avvio
-        window.addEventListener('DOMContentLoaded', initView);
-    </script>
+        <p class="small" style="margin-top: 18px;">
+          Opzionale: carica <code>barbiere.mp3</code> e/o <code>fenice.jpg</code> nella radice del repository insieme a <code>index.html</code>.
+        </p>
+      `;
+      document.getElementById("updateBtn").addEventListener("click", () => {
+        const nextYt = document.getElementById("ytInput").value.trim() || defaultYT;
+        window.location.href = `${baseUrl}?yt=${encodeURIComponent(nextYt)}`;
+      });
+    }
+  </script>
 </body>
 </html>
