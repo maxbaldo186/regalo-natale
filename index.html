@@ -161,11 +161,9 @@
     if (who === "papa") {
       app.innerHTML = `
         <div class="small">INDIZIO PER PAPÀ · BUON NATALE</div>
-        <h1>Il barbiere di Siviglia</h1>
         <p>Premi qui sotto per ascoltare l'indizio musicale o aprire direttamente il video su YouTube.</p>
         <a class="btn" href="${ytUrl}" target="_blank" rel="noopener noreferrer">Apri su YouTube</a>
         <div class="box" style="margin-top: 20px;">
-          <div class="small">Oppure traccia locale (<code>barbiere.mp3</code> nella stessa cartella)</div>
           <audio controls preload="metadata" src="barbiere.mp3"></audio>
         </div>
       `;
